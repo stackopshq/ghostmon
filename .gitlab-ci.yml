@@ -68,7 +68,7 @@ test:
   extends: [.code]
   image: $UV_IMAGE
   services:
-    - name: docker.io/library/postgres:18-alpine
+    - name: docker.io/library/postgres:19-alpine
       alias: postgres
   variables:
     POSTGRES_USER: ghostmon
