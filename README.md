@@ -20,10 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/stackopshq/ghostmon/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/stackopshq/ghostmon/ci.yml?style=flat-square&label=CI&logo=githubactions&logoColor=white&color=A3FF00"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.12+-A3FF00?style=flat-square&logo=python&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-async-A3FF00?style=flat-square&logo=fastapi&logoColor=white">
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-A3FF00?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-19-A3FF00?style=flat-square&logo=postgresql&logoColor=white">
   <img alt="Lint: Ruff" src="https://img.shields.io/badge/lint-ruff-A3FF00?style=flat-square&logo=ruff&logoColor=white">
   <img alt="Types: mypy strict" src="https://img.shields.io/badge/types-mypy%20strict-A3FF00?style=flat-square">
   <img alt="License: Elastic-2.0" src="https://img.shields.io/badge/license-Elastic--2.0-A3FF00?style=flat-square">
@@ -41,7 +40,7 @@
 ## Privacy: the differentiator
 
 A plain Zabbix clone has no reason to exist. GhostMonitor's reason is **privacy**, in
-the spirit of the [ghost suite](https://ghostbit.dev). Two layers:
+the spirit of the [ghost suite](https://ghostsuite.cloud). Two layers:
 
 **1. Encryption at rest.** Monitoring secrets (webhook signing secrets, SNMP
 communities) and **alert targets** (webhook URLs, email recipients) are
@@ -178,7 +177,8 @@ Description=GhostMonitor
 After=network-online.target
 
 [Container]
-Image=ghcr.io/stackopshq/ghostmon:latest
+# `main` follows the main branch; pin a sha-<commit> tag for a reproducible deployment.
+Image=ghcr.io/stackopshq/ghostmon:main
 PublishPort=8000:8000
 Environment=APP_ENV=production
 Secret=ghostmon_secret_key,type=env,target=APP_SECRET_KEY
